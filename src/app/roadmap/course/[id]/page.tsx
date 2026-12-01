@@ -11,6 +11,7 @@ import BackButton from "@/components/BackButton";
 import { Course, CourseTopic, Quiz, RoadmapEdge } from "@/types";
 import { layoutRoadmapGraph } from "@/lib/roadmapLayout";
 import { getFinalExamEligibility } from "@/lib/finalExam";
+import { getCompletionTier } from "@/lib/progress";
 import { themeColor } from "@/lib/theme";
 import styles from "./course.module.css";
 import TopicModal from "./TopicModal";
@@ -312,6 +313,7 @@ export default function CourseDetailPage() {
   const topicProgressPercent = topics.length > 0
     ? Math.round((completedTopicCount / topics.length) * 100)
     : 0;
+  const topicTier = getCompletionTier(topicProgressPercent);
   const finalExamEligibility = useMemo(
     () =>
       getFinalExamEligibility(
@@ -385,7 +387,10 @@ export default function CourseDetailPage() {
             <div className={styles.progressWrap}>
               <div className={styles.progressLabelRow}>
                 <span>Course Progress</span>
-                <span>{completedTopicCount} / {topics.length} topics · {topicProgressPercent}%</span>
+                <span>
+                  {completedTopicCount} / {topics.length} topics · {topicProgressPercent}% ·{" "}
+                  {topicTier.label}
+                </span>
               </div>
               <div className={styles.progressTrack}>
                 <div className={styles.progressFill} style={{ width: `${topicProgressPercent}%` }} />

@@ -1,0 +1,166 @@
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.courseCard {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+
+.courseTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.courseTop h3 {
+  color: var(--accent-strong);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.courseTop p {
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.grade {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--text-faint);
+  font-size: 0.66rem;
+}
+
+.progressTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  margin-top: 2px;
+}
+
+.progressTop strong {
+  color: var(--text-main);
+  font-size: 0.76rem;
+}
+
+.track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  overflow: hidden;
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to right, var(--accent), var(--accent-strong));
+}
+
+.statusRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-faint);
+  font-size: 0.64rem;
+  text-transform: capitalize;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+
+.sourceCourse,
+.sourceCurriculum {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.sourceCourse {
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent-strong);
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
+}
+
+.sourceCurriculum {
+  background: rgba(var(--success-rgb), 0.08);
+  color: var(--success-strong);
+  border: 1px solid rgba(var(--success-rgb), 0.24);
+}
+
+.timelineBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.timelineBody strong {
+  color: var(--text-main);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.timelineBody small {
+  color: var(--text-muted);
+  font-size: 0.66rem;
+}
+
+.timelineItem time {
+  color: var(--text-faint);
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .timelineItem {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .timelineItem time {
+    width: 100%;
+    padding-left: 2px;
+  }
+}

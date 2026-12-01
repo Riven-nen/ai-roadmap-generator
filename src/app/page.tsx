@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Card from "@/components/Card";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
@@ -34,9 +35,32 @@ export default async function Dashboard() {
         </div>
       </div>
 
+      <div className={styles.quickGrid}>
+        <Link href="/knowledge-map" className={styles.quickCard}>
+          <span className={styles.quickIcon}>🧭</span>
+          <strong>Knowledge Map</strong>
+          <small>See curriculum topics and prerequisite paths.</small>
+        </Link>
+        <Link href="/recommendations" className={styles.quickCard}>
+          <span className={styles.quickIcon}>🎯</span>
+          <strong>Recommendations</strong>
+          <small>Get the next topics whose prerequisites are complete.</small>
+        </Link>
+        <Link href="/history" className={styles.quickCard}>
+          <span className={styles.quickIcon}>🗂️</span>
+          <strong>Learning History</strong>
+          <small>Review completed topics by academic period.</small>
+        </Link>
+        <Link href="/roadmap" className={styles.quickCard}>
+          <span className={styles.quickIcon}>📚</span>
+          <strong>My Subjects</strong>
+          <small>Open your enrolled subjects and track progress.</small>
+        </Link>
+      </div>
+
       <div className={styles.mainGrid}>
         <div>
-          <Card title="📊 IT Knowledge Map" description="Your proficiency across the 7 BSIT Domains">
+          <Card title="📊 IT Domain Proficiency" description="Your proficiency across the 7 BSIT Domains">
             <KnowledgeMap enrollments={enrollments} />
           </Card>
         </div>

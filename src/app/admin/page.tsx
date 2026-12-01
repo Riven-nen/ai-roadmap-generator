@@ -164,6 +164,12 @@ export default async function AdminHome() {
       description: "Create students or professors, single or bulk CSV import.",
     },
     {
+      href: "/admin/knowledge-map",
+      icon: "🧭",
+      title: "Knowledge map",
+      description: "Define curriculum topics and validated prerequisite links.",
+    },
+    {
       href: "/admin/courses",
       icon: "📚",
       title: "Subjects",

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getFinalExamEligibility } from "@/lib/finalExam";
 import { isPassingGrade } from "@/lib/grading";
+import { getCompletionTier } from "@/lib/progress";
 import type { Course } from "@/types";
 import styles from "./roadmap.module.css";
 
@@ -200,6 +201,7 @@ export default async function EnrolledSubjectsPage() {
         totalTopics,
         completedTopics,
         progress: Math.min(100, Math.max(0, progress)),
+        tier: getCompletionTier(progress),
         status,
         quizCount: topicQuizzes.length,
         passedQuizCount,
@@ -278,7 +280,7 @@ export default async function EnrolledSubjectsPage() {
               )}
 
               <div className={styles.progressHeader}>
-                <span>Subject progress</span>
+                <span>Subject progress · {item.tier.label}</span>
                 <strong>{item.progress}%</strong>
               </div>
               <div className={styles.progressTrack}>

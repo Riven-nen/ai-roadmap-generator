@@ -10,9 +10,9 @@ The system is a university IT learning hub. It has three kinds of users:
 
 | Role | What they can do |
 |---|---|
-| Student | View their roadmap, subjects, career discovery, AI tutor, grades, and profile |
-| Professor | View assigned classes and edit/publish the roadmap for subjects they teach |
-| Administrator | Manage students, professors, subjects, classes, enrollments, roadmaps, and program statistics |
+| Student | View the curriculum knowledge map, rule-based recommendations, learning history, subjects, career discovery, AI tutor, grades, and profile |
+| Professor | View assigned classes, monitor advisees, generate reports, edit/publish subject roadmaps, and maintain the curriculum map |
+| Administrator | Manage students, professors, subjects, classes, enrollments, roadmaps, the curriculum map, and program statistics |
 
 The system uses these words in a specific way:
 
@@ -25,6 +25,12 @@ The system uses these words in a specific way:
 - **Academic year** — a two-year span, such as **2026–2027**.
 - **Term** — 1st Semester, 2nd Semester, or Summer.
 - **Enrollment** — a student is officially added to a class.
+- **Curriculum topic** — a broad IT topic in the knowledge map, such as Computer Fundamentals or Data Structures.
+- **Knowledge map** — the graph of curriculum topics and prerequisite links.
+- **Prerequisite** — a topic that must be completed before another topic becomes available.
+- **Rule-based recommendation** — a next-topic suggestion produced only from completed prerequisites and the curriculum sequence.
+- **Coverage tier** — the descriptive progress band: Early, Partial, Substantial, or Near-complete.
+- **Learning history** — the dated record of completed subject and curriculum topics.
 
 ---
 
@@ -62,7 +68,8 @@ Password reset emails require a real, deliverable email address and working Supa
 
 The dashboard shows:
 
-- **IT Knowledge Map** — your strength across the seven IT domains.
+- **Quick links** — Knowledge Map, Recommendations, Learning History, and My Subjects.
+- **IT Domain Proficiency** — your strength across the seven IT domains.
 - **AI Academic Advisor** — a short AI recommendation based on your grades and target career.
 
 Click **Analyze My Career Path** in the AI Academic Advisor card to generate advice.
@@ -74,7 +81,7 @@ Click **Analyze My Career Path** in the AI Academic Advisor card to generate adv
 3. Each subject card shows:
    - Subject code and title
    - Section, academic year, and term
-   - Subject progress bar
+   - Subject progress bar with a coverage tier (**Early**, **Partial**, **Substantial**, or **Near-complete**)
    - Topics completed
    - Quizzes passed
    - Final exam status (**Ready**, **Locked**, **Passed**, **Retake**, or **Not set**)
@@ -148,6 +155,44 @@ You can ask questions about the current subject. The tutor uses the subject’s 
    - Midnight
    - Classic
 5. Your theme is saved on the current device.
+
+### 3.9 Curriculum knowledge map
+
+1. Click **Knowledge Map** in the sidebar.
+2. The map shows curriculum topics grouped into **Foundational**, **Intermediate**, and **Advanced** levels.
+3. Topics are connected by prerequisite links.
+4. A topic is:
+   - **Completed** when you mark it complete.
+   - **In progress** when you start it.
+   - **Available** when every prerequisite is complete.
+   - **Locked** when at least one prerequisite is still missing.
+5. Click a topic to open its details, see its prerequisites, and mark it in progress or completed.
+6. Use **View recommendations** to see the rule-based next topics.
+7. Use **Learning history** to see your completed topics.
+
+The map uses rule-based logic, not AI. A topic is never recommended before its prerequisites are complete.
+
+### 3.10 Rule-based recommendations
+
+1. Click **Recommendations** in the sidebar.
+2. The page shows the topics whose prerequisites are all completed.
+3. Topics are ranked from foundational to advanced.
+4. Each recommendation explains which prerequisite rule was satisfied.
+5. The page also shows:
+   - Available topics outside the top recommendations
+   - Locked topics and the prerequisites still missing
+   - Completed topics
+
+### 3.11 Learning history
+
+1. Click **History** in the sidebar.
+2. The page lists completed subject topics and curriculum topics.
+3. Each entry shows the topic, source, academic period, and completion date.
+4. The **Completions by period** panel compares your activity across academic periods.
+5. Filter by academic period or by source:
+   - **Subject topics** come from your enrolled subjects.
+   - **Curriculum topics** come from the knowledge map.
+6. History is created automatically when a topic is completed.
 
 ---
 
@@ -264,6 +309,43 @@ The top bar shows:
 4. The My Teaching page shows your five most recent actions.
 
 The log records actions taken through the app. It is not a replacement for a full audit system.
+
+### 4.12 My Students
+
+1. Click **My Students** in the sidebar, or **My students** on the My Teaching page.
+2. The page lists advisees from your assigned sections.
+3. Each row shows:
+   - Student name and email
+   - Section and subject
+   - Subject topic progress with a coverage tier
+   - Curriculum coverage
+   - Grade and status
+   - Last activity
+4. Use the search box or section filter to narrow the list.
+5. Click **View** to open the student detail page with per-subject progress and learning history.
+
+### 4.13 Reports
+
+1. Click **Reports** in the sidebar, or **Reports** on the My Teaching page.
+2. The page shows:
+   - Section performance and average progress
+   - Students below 50% topic progress
+   - Completed subjects
+   - Curriculum coverage
+3. Click **Download CSV** to export the advisee progress report.
+4. Reports are descriptive. Topic progress records curriculum coverage, not mastery.
+
+### 4.14 Curriculum map editor
+
+1. Click **Curriculum Map** in the sidebar.
+2. Faculty can:
+   - Add a curriculum topic
+   - Set its level and curriculum sequence
+   - Link it to a related subject
+   - Edit or delete a topic
+   - Add or remove prerequisite links
+3. The editor rejects circular prerequisites.
+4. Click **Preview student map** to see the student view.
 
 ---
 
@@ -476,6 +558,18 @@ Example:
 3. Use **Edit Profile** to change name or initials.
 4. Choose a theme under **Appearance**.
 
+### 5.10 Curriculum knowledge map
+
+1. Click **Knowledge Map** in the top navigation, or **Knowledge map** on the Admin Panel.
+2. The editor manages the same curriculum map that students see.
+3. Administrators and faculty can:
+   - Add or edit topics
+   - Set levels and sequence numbers
+   - Link topics to subjects
+   - Add or remove prerequisites
+4. Circular prerequisites are rejected by the database.
+5. The student map, recommendations, and history pages update from these records.
+
 ---
 
 ## 6. Common messages and what they mean
@@ -498,21 +592,29 @@ Example:
 | Page | Who can use it | Purpose |
 |---|---|---|
 | `/login` | Everyone | Sign in |
-| `/` | Student | Dashboard and AI advisor |
+| `/` | Student | Dashboard, quick links, and AI advisor |
+| `/knowledge-map` | Everyone | Curriculum knowledge map and topic completion |
+| `/recommendations` | Student | Rule-based recommended next topics |
+| `/history` | Student | Learning history by academic period |
 | `/roadmap` | Student | List of currently enrolled subjects |
 | `/roadmap/course/[id]` | Student | Subject roadmap and AI tutor |
 | `/courses` | Everyone | Subject library |
 | `/discovery` | Student | Career paths |
 | `/profile` | Everyone | Profile, stats, theme |
 | `/teacher` | Professor | Assigned classes and recent activity |
+| `/teacher/students` | Professor | Advisee monitoring |
+| `/teacher/students/[id]` | Professor | Advisee detail and learning history |
+| `/teacher/reports` | Professor | Section reports and CSV export |
+| `/teacher/curriculum` | Professor | Curriculum map editor |
 | `/teacher/activity` | Professor | Full personal activity log |
 | `/admin` | Administrator | Admin panel |
 | `/admin/stats` | Administrator | Program statistics |
+| `/admin/knowledge-map` | Administrator | Curriculum map editor |
 | `/admin/courses` | Administrator | Subject management |
 | `/admin/sections` | Administrator | Class management |
 | `/admin/students` | Administrator | Student management |
 | `/admin/students/new` | Administrator | Add users and CSV import |
-| `/admin/courses/[id]/roadmap` | Admin or assigned professor | Roadmap builder |
+| `/admin/courses/[id]/roadmap` | Admin or assigned professor | Subject roadmap builder |
 
 ---
 
@@ -526,6 +628,11 @@ Example:
 - **The final exam says locked** — the student must finish every topic in the subject first. The card shows how many are still missing.
 - **A final exam locks during the attempt** — switching away from the exam tab three times locks that attempt. The professor must reopen it.
 - **My Activity is empty** — the log starts recording after the first draft save or publish.
+- **A curriculum topic is locked** — complete every prerequisite listed in its details panel.
+- **A prerequisite cannot be added** — the link would create a circular dependency. Remove the conflicting link first.
+- **A topic is missing from recommendations** — it is either completed or still locked by an incomplete prerequisite.
+- **Learning history is empty** — history is recorded when a subject topic or curriculum topic is completed.
+- **My Students is empty** — confirm an administrator assigned you to a section and that the section has enrolled students.
 - **The theme is not changing** — the theme is stored per browser. Make sure the browser allows local storage.
 - **AI is slow or unavailable** — try again later. The AI depends on the Groq service.
 - **A CSV import fails** — check the required columns and use the downloadable template.

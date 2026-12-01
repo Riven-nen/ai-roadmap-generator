@@ -102,6 +102,17 @@ export default async function TeacherHome() {
             publish them.
           </p>
         </div>
+        <div className={sectionStyles.rowActions}>
+          <Link href="/teacher/students" className={sectionStyles.secondaryBtn}>
+            My students
+          </Link>
+          <Link href="/teacher/reports" className={sectionStyles.secondaryBtn}>
+            Reports
+          </Link>
+          <Link href="/teacher/curriculum" className={sectionStyles.secondaryBtn}>
+            Curriculum map
+          </Link>
+        </div>
       </div>
 
       <div className={styles.statsGrid}>
