@@ -73,6 +73,7 @@ export default function QuizPage() {
   );
   const [showFocusWarning, setShowFocusWarning] = useState(false);
   const focusWarningsRef = useRef(focusWarnings);
+  const examRootRef = useRef<HTMLDivElement>(null);
 
   const isFinalExam = Boolean(quiz && !quiz.topic_id);
 
@@ -192,11 +193,24 @@ export default function QuizPage() {
       if (document.visibilityState === "hidden") registerViolation();
     };
 
+    const handleOutsideClick = (event: MouseEvent) => {
+      const root = examRootRef.current;
+      if (!root) return;
+      const target = event.target as Node | null;
+      if (target && root.contains(target)) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      registerViolation();
+    };
+
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    document.addEventListener("click", handleOutsideClick, true);
     window.addEventListener("blur", registerViolation);
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      document.removeEventListener("click", handleOutsideClick, true);
       window.removeEventListener("blur", registerViolation);
     };
   }, [examLocked, finalExamBlock, isFinalExam, proctorStorageKey, result]);
@@ -285,8 +299,8 @@ export default function QuizPage() {
         <div className={styles.resultCard}>
           <h1 className={styles.resultTitle}>Final exam locked</h1>
           <p className={styles.resultText}>
-            You switched away from the final exam {focusWarnings} times. The exam has been locked
-            for this attempt. Contact your professor if you need it reopened.
+            You left the final exam {focusWarnings} times. The exam has been locked for this
+            attempt. Contact your professor if you need it reopened.
           </p>
           <button className={styles.backBtn} onClick={() => router.push(`/roadmap/course/${courseId}`)}>
             Back to Course
@@ -359,7 +373,7 @@ export default function QuizPage() {
   }
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} ref={examRootRef}>
       {showFocusWarning && (
         <div
           className={styles.proctorOverlay}
@@ -368,13 +382,13 @@ export default function QuizPage() {
           aria-labelledby="proctor-title"
         >
           <div className={styles.proctorModal}>
-            <span className={styles.proctorBadge}>Tab switch detected</span>
+            <span className={styles.proctorBadge}>Leaving exam detected</span>
             <h2 id="proctor-title" className={styles.proctorTitle}>
               Stay on the final exam
             </h2>
             <p className={styles.proctorText}>
-              Leaving the exam tab is recorded. Warning {focusWarnings} of 3 — the exam locks
-              after 3 tab switches.
+              Leaving the final exam is recorded. Warning {focusWarnings} of 3 — the exam locks
+              after 3 attempts to leave.
             </p>
             <button
               type="button"
@@ -395,8 +409,8 @@ export default function QuizPage() {
 
       {isFinalExam && (
         <div className={styles.proctorNotice}>
-          ⚠️ Final exam mode: leaving this tab is recorded. The attempt locks after 3 tab
-          switches.
+          ⚠️ Final exam mode: leaving this tab or opening another page is recorded. The attempt
+          locks after 3 attempts to leave.
         </div>
       )}
 
