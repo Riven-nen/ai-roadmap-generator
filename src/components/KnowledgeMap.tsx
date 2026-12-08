@@ -34,6 +34,31 @@ export default function KnowledgeMap({ enrollments }: { enrollments: Enrollment[
     }));
   }, [enrollments]);
 
+  const hasData = data.some((item) => item.A > 0);
+
+  if (!hasData) {
+    return (
+      <div
+        style={{
+          width: "100%",
+          height: 300,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 6,
+          padding: 24,
+          textAlign: "center",
+        }}
+      >
+        <p style={{ color: "var(--text-muted)", fontSize: "0.85rem", lineHeight: 1.6 }}>
+          No graded subjects yet. Your domain proficiency will appear here once a subject has a
+          recorded grade.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div style={{ width: "100%", height: 300 }}>
       <ResponsiveContainer width="100%" height="100%">

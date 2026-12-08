@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Enrollment } from "@/types";
 import { gradeToScore } from "@/lib/grading";
 
@@ -19,28 +20,44 @@ export default function AiRecommendation({
   const [recommendation, setRecommendation] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const { currentSkills, hasDomainData } = useMemo(() => {
+    const domainScores: Record<string, { total: number; count: number }> = {};
+
+    enrollments.forEach((enrollment) => {
+      const category = enrollment.course?.category;
+      if (!category || !enrollment.grade) return;
+
+      if (!domainScores[category]) domainScores[category] = { total: 0, count: 0 };
+      domainScores[category].total += gradeToScore(enrollment.grade);
+      domainScores[category].count += 1;
+    });
+
+    const skills: Record<string, number> = {};
+    Object.keys(domainScores).forEach((category) => {
+      skills[category] = Math.round(
+        domainScores[category].total / domainScores[category].count
+      );
+    });
+
+    return {
+      currentSkills: skills,
+      hasDomainData:
+        Object.values(skills).some((score) => score > 0) &&
+        careerPaths.some((career) => career.career_requirements.length > 0),
+    };
+  }, [careerPaths, enrollments]);
+
   async function getAiAdvice() {
+    if (!hasDomainData) {
+      setRecommendation(
+        "Your domain profile is still empty. Complete a subject and receive a grade before using the advisor."
+      );
+      return;
+    }
+
     setLoading(true);
 
-    // 1. Calculate the student's current domain scores
-    const domainScores: Record<string, { total: number; count: number }> = {};
-    enrollments.forEach(e => {
-        const cat = e.course?.category;
-        if (cat) {
-            if (!domainScores[cat]) domainScores[cat] = { total: 0, count: 0 };
-            const score = gradeToScore(e.grade);
-
-            domainScores[cat].total += score;
-            domainScores[cat].count += 1;
-        }
-    });
-
-    const currentSkills: Record<string, number> = {};
-    Object.keys(domainScores).forEach(k => {
-        currentSkills[k] = Math.round(domainScores[k].total / domainScores[k].count);
-    });
-
-    // 2. Compare against the Career Matrix
+    // 1. Compare against the Career Matrix
     let bestCareer = "";
     let lowestGap = 999;
     let missingRequirement = "";
@@ -66,7 +83,7 @@ export default function AiRecommendation({
         }
     });
 
-    // 3. Send to AI
+    // 2. Send to AI
     try {
         const res = await fetch("/api/recommendation", {
           method: "POST",
@@ -99,7 +116,18 @@ export default function AiRecommendation({
   return (
     <div style={{ textAlign: "center", padding: "20px 0", minHeight: "200px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
       
-      {!recommendation && !loading && (
+      {!recommendation && !loading && !hasDomainData && (
+        <div>
+            <p style={{ color: "var(--text-muted)", fontSize: "0.85rem", marginBottom: 12, lineHeight: 1.6 }}>
+                There is not enough data yet. Your domain profile needs at least one graded subject before the advisor can compare you with a career path.
+            </p>
+            <Link href="/roadmap" style={{ color: "var(--accent-strong)", fontSize: "0.8rem", fontWeight: 600 }}>
+                Open My Subjects
+            </Link>
+        </div>
+      )}
+
+      {!recommendation && !loading && hasDomainData && (
         <div>
             <p style={{ color: "var(--text-muted)", fontSize: "0.85rem", marginBottom: 16 }}>
                 Click below to run your domain proficiency against the BSIT Career Matrix.
