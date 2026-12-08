@@ -49,6 +49,7 @@
 
 .brandText {
   color: var(--text-main);
+  font-family: var(--font-display), Georgia, serif;
   font-size: 1.02rem;
   font-weight: 800;
   letter-spacing: -0.02em;
