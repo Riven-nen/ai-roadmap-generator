@@ -164,12 +164,6 @@ export default async function AdminHome() {
       description: "Create students or professors, single or bulk CSV import.",
     },
     {
-      href: "/admin/knowledge-map",
-      icon: "🧭",
-      title: "Curriculum map",
-      description: "Define curriculum topics and validated prerequisite links.",
-    },
-    {
       href: "/admin/courses",
       icon: "📚",
       title: "Subjects",
@@ -185,7 +179,7 @@ export default async function AdminHome() {
       href: "/admin/stats",
       icon: "📈",
       title: "Program stats",
-      description: "Enrollment mix, class health, and curriculum coverage at a glance.",
+      description: "Enrollment mix, class health, and subject coverage at a glance.",
     },
     {
       href: "/profile",
@@ -204,7 +198,7 @@ export default async function AdminHome() {
             Good day, <span>{firstName}</span>
           </h1>
           <p className={styles.heroText}>
-            One place to manage students, professors, subjects, classes, and the curriculum.
+            One place to manage students, professors, subjects, classes, and academic records.
             No sidebar, no digging.
           </p>
           <div className={styles.heroActions}>

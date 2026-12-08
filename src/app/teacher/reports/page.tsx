@@ -35,7 +35,6 @@ export default async function TeacherReportsPage() {
     student.tier.label,
     student.completedTopics,
     student.totalTopics,
-    student.curriculumPercent,
     student.lastActivity
       ? new Date(student.lastActivity).toLocaleDateString("en-US")
       : "No activity",
@@ -49,7 +48,7 @@ export default async function TeacherReportsPage() {
             Advisee <span className={styles.highlight}>Reports</span>
           </h1>
           <p className={styles.subtitle}>
-            Class-level summaries, at-risk students, and curriculum coverage for your sections.
+            Class-level summaries and at-risk students for your sections.
           </p>
         </div>
         <div className={sectionStyles.rowActions}>
@@ -64,7 +63,6 @@ export default async function TeacherReportsPage() {
               "Coverage tier",
               "Completed topics",
               "Total topics",
-              "Curriculum (%)",
               "Last activity",
             ]}
             rows={csvRows}
@@ -105,10 +103,6 @@ export default async function TeacherReportsPage() {
             <div className={sectionStyles.stat}>
               <p className={sectionStyles.statLabel}>Completed subjects</p>
               <p className={sectionStyles.statValue}>{overview.summary.completedCount}</p>
-            </div>
-            <div className={sectionStyles.stat}>
-              <p className={sectionStyles.statLabel}>Curriculum average</p>
-              <p className={sectionStyles.statValue}>{overview.summary.curriculumAverage}%</p>
             </div>
           </div>
 
@@ -195,8 +189,8 @@ export default async function TeacherReportsPage() {
             <div>
               <h2 className={sectionStyles.cardTitle}>Report notes</h2>
               <p className={sectionStyles.cardHint}>
-                This report is descriptive. Topic progress records curriculum coverage, not
-                mastery, and is not used to predict grades.
+                This report is descriptive. Topic progress records coverage, not mastery, and
+                is not used to predict grades.
               </p>
             </div>
             <div className={reportStyles.noteGrid}>
@@ -206,11 +200,11 @@ export default async function TeacherReportsPage() {
               </div>
               <div>
                 <span>Data sources</span>
-                <p>Student topic progress, learning history, curriculum progress, and enrollment records.</p>
+                <p>Student topic progress, learning history, and enrollment records.</p>
               </div>
               <div>
                 <span>Export</span>
-                <p>The CSV includes one row per advisee with subject and curriculum progress.</p>
+                <p>The CSV includes one row per advisee with subject progress and last activity.</p>
               </div>
             </div>
           </section>

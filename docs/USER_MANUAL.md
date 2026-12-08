@@ -10,9 +10,9 @@ The system is a university IT learning hub. It has three kinds of users:
 
 | Role | What they can do |
 |---|---|
-| Student | View rule-based recommendations, learning history, subjects, career discovery, AI tutor, grades, and profile |
-| Professor | View assigned classes, monitor advisees, generate reports, edit/publish subject roadmaps, and maintain the curriculum map |
-| Administrator | Manage students, professors, subjects, classes, enrollments, roadmaps, the curriculum map, and program statistics |
+| Student | View learning history, subjects, career discovery, AI tutor, grades, and profile |
+| Professor | View assigned classes, monitor advisees, generate reports, and edit/publish subject roadmaps |
+| Administrator | Manage students, professors, subjects, classes, enrollments, roadmaps, and program statistics |
 
 The system uses these words in a specific way:
 
@@ -25,12 +25,9 @@ The system uses these words in a specific way:
 - **Academic year** — a two-year span, such as **2026–2027**.
 - **Term** — 1st Semester, 2nd Semester, or Summer.
 - **Enrollment** — a student is officially added to a class.
-- **Curriculum topic** - a broad IT topic in the curriculum map, such as Computer Fundamentals or Data Structures.
-- **Curriculum map** - the graph of curriculum topics and prerequisite links maintained by faculty and administrators.
-- **Prerequisite** — a topic that must be completed before another topic becomes available.
-- **Rule-based recommendation** — a next-topic suggestion produced only from completed prerequisites and the curriculum sequence.
-- **Coverage tier** — the descriptive progress band: Early, Partial, Substantial, or Near-complete.
-- **Learning history** — the dated record of completed subject and curriculum topics.
+- **Prerequisite** - a topic that must be completed before another topic becomes available.
+- **Coverage tier** - the descriptive progress band: Early, Partial, Substantial, or Near-complete.
+- **Learning history** - the dated record of completed subject topics.
 
 ---
 
@@ -68,7 +65,7 @@ Password reset emails require a real, deliverable email address and working Supa
 
 The dashboard shows:
 
-- **Quick links** - Recommendations, Learning History, and My Subjects.
+- **Quick links** - Learning History and My Subjects.
 - **IT Domain Proficiency** — your strength across the seven IT domains.
 - **AI Academic Advisor** — a short AI recommendation based on your grades and target career.
 
@@ -156,26 +153,13 @@ You can ask questions about the current subject. The tutor uses the subject’s 
    - Classic
 5. Your theme is saved on the current device.
 
-### 3.9 Rule-based recommendations
-
-1. Click **Recommendations** in the sidebar.
-2. The page shows the topics whose prerequisites are all completed.
-3. Topics are ranked from foundational to advanced.
-4. Each recommendation explains which prerequisite rule was satisfied.
-5. The page also shows:
-   - Available topics outside the top recommendations
-   - Locked topics and the prerequisites still missing
-   - Completed topics
-
-### 3.10 Learning history
+### 3.9 Learning history
 
 1. Click **History** in the sidebar.
-2. The page lists completed subject topics and curriculum topics.
-3. Each entry shows the topic, source, academic period, and completion date.
+2. The page lists completed subject topics.
+3. Each entry shows the topic, subject, academic period, and completion date.
 4. The **Completions by period** panel compares your activity across academic periods.
-5. Filter by academic period or by source:
-   - **Subject topics** come from your enrolled subjects.
-   - **Curriculum topics** come from the curriculum map.
+5. Filter by academic period.
 6. History is created automatically when a topic is completed.
 
 ---
@@ -302,7 +286,6 @@ The log records actions taken through the app. It is not a replacement for a ful
    - Student name and email
    - Section and subject
    - Subject topic progress with a coverage tier
-   - Curriculum coverage
    - Grade and status
    - Last activity
 4. Use the search box or section filter to narrow the list.
@@ -315,20 +298,8 @@ The log records actions taken through the app. It is not a replacement for a ful
    - Section performance and average progress
    - Students below 50% topic progress
    - Completed subjects
-   - Curriculum coverage
 3. Click **Download CSV** to export the advisee progress report.
-4. Reports are descriptive. Topic progress records curriculum coverage, not mastery.
-
-### 4.14 Curriculum map editor
-
-1. Click **Curriculum Map** in the sidebar.
-2. Faculty can:
-   - Add a curriculum topic
-   - Set its level and curriculum sequence
-   - Link it to a related subject
-   - Edit or delete a topic
-   - Add or remove prerequisite links
-3. The editor rejects circular prerequisites.
+4. Reports are descriptive. Topic progress records coverage, not mastery.
 
 ---
 
@@ -541,17 +512,6 @@ Example:
 3. Use **Edit Profile** to change name or initials.
 4. Choose a theme under **Appearance**.
 
-### 5.10 Curriculum map
-
-1. Click **Curriculum Map** in the top navigation, or **Curriculum map** on the Admin Panel.
-2. Administrators and faculty can:
-   - Add or edit topics
-   - Set levels and sequence numbers
-   - Link topics to subjects
-   - Add or remove prerequisites
-3. Circular prerequisites are rejected by the database.
-4. The recommendations and history pages update from these records.
-
 ---
 
 ## 6. Common messages and what they mean
@@ -575,7 +535,6 @@ Example:
 |---|---|---|
 | `/login` | Everyone | Sign in |
 | `/` | Student | Dashboard, quick links, and AI advisor |
-| `/recommendations` | Student | Rule-based recommended next topics |
 | `/history` | Student | Learning history by academic period |
 | `/roadmap` | Student | List of currently enrolled subjects |
 | `/roadmap/course/[id]` | Student | Subject roadmap and AI tutor |
@@ -586,11 +545,9 @@ Example:
 | `/teacher/students` | Professor | Advisee monitoring |
 | `/teacher/students/[id]` | Professor | Advisee detail and learning history |
 | `/teacher/reports` | Professor | Section reports and CSV export |
-| `/teacher/curriculum` | Professor | Curriculum map editor |
 | `/teacher/activity` | Professor | Full personal activity log |
 | `/admin` | Administrator | Admin panel |
 | `/admin/stats` | Administrator | Program statistics |
-| `/admin/knowledge-map` | Administrator | Curriculum map editor |
 | `/admin/courses` | Administrator | Subject management |
 | `/admin/sections` | Administrator | Class management |
 | `/admin/students` | Administrator | Student management |
@@ -609,10 +566,8 @@ Example:
 - **The final exam says locked** — the student must finish every topic in the subject first. The card shows how many are still missing.
 - **A final exam locks during the attempt** — switching away from the exam tab three times locks that attempt. The professor must reopen it.
 - **My Activity is empty** — the log starts recording after the first draft save or publish.
-- **A curriculum topic is locked** — complete every prerequisite listed in its details panel.
-- **A prerequisite cannot be added** — the link would create a circular dependency. Remove the conflicting link first.
-- **A topic is missing from recommendations** — it is either completed or still locked by an incomplete prerequisite.
-- **Learning history is empty** — history is recorded when a subject topic or curriculum topic is completed.
+- **A prerequisite cannot be added** - the link would create a circular dependency. Remove the conflicting link first.
+- **Learning history is empty** - history is recorded when a subject topic is completed.
 - **My Students is empty** — confirm an administrator assigned you to a section and that the section has enrolled students.
 - **The theme is not changing** — the theme is stored per browser. Make sure the browser allows local storage.
 - **AI is slow or unavailable** — try again later. The AI depends on the Groq service.

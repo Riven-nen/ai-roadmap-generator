@@ -6,7 +6,6 @@ import styles from "./history.module.css";
 
 type HistoryRow = {
   id: string;
-  source: "course_topic" | "curriculum_topic";
   title: string;
   course_code: string | null;
   academic_period: string;
@@ -14,7 +13,7 @@ type HistoryRow = {
   completed_at: string;
 };
 
-type SearchParams = Promise<{ period?: string; source?: string }>;
+type SearchParams = Promise<{ period?: string }>;
 
 function formatDate(value: string) {
   return new Date(value).toLocaleString("en-US", {
@@ -49,25 +48,25 @@ export default async function HistoryPage({
 
   const filters = await searchParams;
   const period = filters.period ?? "";
-  const source = filters.source ?? "";
 
   let query = supabase
     .from("learning_history")
-    .select("id, source, title, course_code, academic_period, status, completed_at")
+    .select("id, title, course_code, academic_period, status, completed_at")
     .eq("user_id", user.id)
+    .eq("source", "course_topic")
     .order("completed_at", { ascending: false })
     .limit(500);
 
   if (period) query = query.eq("academic_period", period);
-  if (source) query = query.eq("source", source);
 
   const { data, error } = await query;
   const rows = (data ?? []) as HistoryRow[];
 
   const { data: allRows } = await supabase
     .from("learning_history")
-    .select("academic_period, source, completed_at")
-    .eq("user_id", user.id);
+    .select("academic_period, course_code")
+    .eq("user_id", user.id)
+    .eq("source", "course_topic");
 
   const periods = Array.from(
     new Set((allRows ?? []).map((row) => row.academic_period).filter(Boolean))
@@ -77,26 +76,17 @@ export default async function HistoryPage({
   const currentCount = (allRows ?? []).filter(
     (row) => row.academic_period === currentPeriod
   ).length;
-  const courseCount = (allRows ?? []).filter(
-    (row) => row.source === "course_topic"
-  ).length;
-  const curriculumCount = (allRows ?? []).filter(
-    (row) => row.source === "curriculum_topic"
-  ).length;
+  const subjectCount = new Set(
+    (allRows ?? []).map((row) => row.course_code).filter(Boolean)
+  ).size;
   const periodCounts = periods.map((item) => ({
     period: item,
     count: (allRows ?? []).filter((row) => row.academic_period === item).length,
   }));
   const maxPeriodCount = Math.max(1, ...periodCounts.map((item) => item.count));
 
-  const buildHref = (next: { period?: string; source?: string }) => {
-    const params = new URLSearchParams();
-    const nextPeriod = next.period ?? period;
-    const nextSource = next.source ?? source;
-    if (nextPeriod) params.set("period", nextPeriod);
-    if (nextSource) params.set("source", nextSource);
-    const value = params.toString();
-    return value ? `/history?${value}` : "/history";
+  const buildHref = (nextPeriod: string) => {
+    return nextPeriod ? `/history?period=${encodeURIComponent(nextPeriod)}` : "/history";
   };
 
   return (
@@ -108,16 +98,13 @@ export default async function HistoryPage({
             Learning <span>History</span>
           </h1>
           <p className={styles.subtitle}>
-            A dated record of completed topics across subjects and curriculum topics, grouped by
-            academic period.
+            A dated record of completed topics from your enrolled subjects, grouped by academic
+            period.
           </p>
         </div>
         <div className={styles.headerActions}>
           <Link href="/roadmap" className={styles.primaryBtn}>
             My Subjects
-          </Link>
-          <Link href="/recommendations" className={styles.secondaryBtn}>
-            Recommendations
           </Link>
         </div>
       </header>
@@ -134,14 +121,9 @@ export default async function HistoryPage({
           <small>{currentPeriod}</small>
         </div>
         <div className={styles.summaryCard}>
-          <span>Subject topics</span>
-          <strong>{courseCount}</strong>
-          <small>from enrolled subjects</small>
-        </div>
-        <div className={styles.summaryCard}>
-          <span>Curriculum topics</span>
-          <strong>{curriculumCount}</strong>
-          <small>from curriculum topics</small>
+          <span>Subjects completed</span>
+          <strong>{subjectCount}</strong>
+          <small>subjects with completed topics</small>
         </div>
       </div>
 
@@ -169,7 +151,7 @@ export default async function HistoryPage({
         <div className={styles.filterGroup}>
           <span>Period</span>
           <Link
-            href={buildHref({ period: "" })}
+            href={buildHref("")}
             className={!period ? styles.filterActive : styles.filter}
           >
             All
@@ -177,33 +159,12 @@ export default async function HistoryPage({
           {periods.map((item) => (
             <Link
               key={item}
-              href={buildHref({ period: item })}
+              href={buildHref(item)}
               className={period === item ? styles.filterActive : styles.filter}
             >
               {item}
             </Link>
           ))}
-        </div>
-        <div className={styles.filterGroup}>
-          <span>Source</span>
-          <Link
-            href={buildHref({ source: "" })}
-            className={!source ? styles.filterActive : styles.filter}
-          >
-            All
-          </Link>
-          <Link
-            href={buildHref({ source: "course_topic" })}
-            className={source === "course_topic" ? styles.filterActive : styles.filter}
-          >
-            Subject topics
-          </Link>
-          <Link
-            href={buildHref({ source: "curriculum_topic" })}
-            className={source === "curriculum_topic" ? styles.filterActive : styles.filter}
-          >
-            Curriculum topics
-          </Link>
         </div>
       </div>
 
@@ -211,8 +172,7 @@ export default async function HistoryPage({
         <div className={styles.empty}>Couldn’t load your learning history. Please refresh.</div>
       ) : rows.length === 0 ? (
         <div className={styles.empty}>
-          No history records match this filter yet. Complete a topic or curriculum topic to
-          create one.
+          No history records match this filter yet. Complete a topic to create one.
         </div>
       ) : (
         <div className={styles.timeline}>
@@ -229,20 +189,11 @@ export default async function HistoryPage({
               </div>
               <div className={styles.itemBody}>
                 <div className={styles.itemTop}>
-                  <span
-                    className={
-                      row.source === "curriculum_topic"
-                        ? styles.sourceCurriculum
-                        : styles.sourceCourse
-                    }
-                  >
-                    {row.source === "curriculum_topic" ? "Curriculum topic" : "Subject topic"}
-                  </span>
+                  {row.course_code && <span className={styles.sourceCourse}>{row.course_code}</span>}
                   <time dateTime={row.completed_at}>{formatDate(row.completed_at)}</time>
                 </div>
                 <h2>{row.title}</h2>
                 <p>
-                  {row.course_code ? `${row.course_code} · ` : ""}
                   {row.academic_period} · {row.status}
                 </p>
               </div>

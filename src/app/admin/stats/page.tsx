@@ -217,7 +217,7 @@ export default async function AdminStatsPage() {
           <p className={styles.eyebrow}>Program intelligence</p>
           <h1 className={styles.title}>Stats &amp; health</h1>
           <p className={styles.subtitle}>
-            A real-time look at the program. Use it to spot curriculum gaps, empty classes, and
+            A real-time look at the program. Use it to spot subject gaps, empty classes, and
             students who still need an enrollment.
           </p>
           <div className={styles.heroMeta}>

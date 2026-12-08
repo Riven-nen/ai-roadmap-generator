@@ -4,13 +4,11 @@ import { createClient } from "@/lib/supabase/server";
 import { loadAdviseeOverview } from "@/lib/advisee";
 import styles from "@/app/admin/admin.module.css";
 import sectionStyles from "@/app/admin/sections/sections.module.css";
-import studentsStyles from "../students.module.css";
 import detailStyles from "./detail.module.css";
 
 type HistoryRow = {
   id: string;
   title: string;
-  source: "course_topic" | "curriculum_topic";
   course_code: string | null;
   academic_period: string;
   completed_at: string;
@@ -43,8 +41,9 @@ export default async function TeacherStudentDetailPage({
 
   const { data: historyData } = await supabase
     .from("learning_history")
-    .select("id, title, source, course_code, academic_period, completed_at")
+    .select("id, title, course_code, academic_period, completed_at")
     .eq("user_id", id)
+    .eq("source", "course_topic")
     .order("completed_at", { ascending: false })
     .limit(100);
 
@@ -73,7 +72,7 @@ export default async function TeacherStudentDetailPage({
         </div>
       </div>
 
-      <div className={`${sectionStyles.statGrid} ${studentsStyles.statGrid4}`}>
+      <div className={sectionStyles.statGrid}>
         <div className={sectionStyles.stat}>
           <p className={sectionStyles.statLabel}>Subject progress</p>
           <p className={sectionStyles.statValue}>{student.progressPercent}%</p>
@@ -81,10 +80,6 @@ export default async function TeacherStudentDetailPage({
         <div className={sectionStyles.stat}>
           <p className={sectionStyles.statLabel}>Coverage tier</p>
           <p className={sectionStyles.statValue}>{student.tier.shortLabel}</p>
-        </div>
-        <div className={sectionStyles.stat}>
-          <p className={sectionStyles.statLabel}>Curriculum coverage</p>
-          <p className={sectionStyles.statValue}>{student.curriculumPercent}%</p>
         </div>
         <div className={sectionStyles.stat}>
           <p className={sectionStyles.statLabel}>Topics completed</p>
@@ -136,7 +131,7 @@ export default async function TeacherStudentDetailPage({
         <div>
           <h2 className={sectionStyles.cardTitle}>Learning history</h2>
           <p className={sectionStyles.cardHint}>
-            Completed subject and curriculum topics for this advisee.
+            Completed subject topics for this advisee.
           </p>
         </div>
         {history.length === 0 ? (
@@ -145,15 +140,7 @@ export default async function TeacherStudentDetailPage({
           <div className={detailStyles.timeline}>
             {history.map((entry) => (
               <div key={entry.id} className={detailStyles.timelineItem}>
-                <span
-                  className={
-                    entry.source === "curriculum_topic"
-                      ? detailStyles.sourceCurriculum
-                      : detailStyles.sourceCourse
-                  }
-                >
-                  {entry.source === "curriculum_topic" ? "Curriculum" : "Subject"}
-                </span>
+                <span className={detailStyles.sourceCourse}>Subject</span>
                 <div className={detailStyles.timelineBody}>
                   <strong>{entry.title}</strong>
                   <small>

@@ -6,7 +6,6 @@ import styles from "@/app/admin/admin.module.css";
 import sectionStyles from "@/app/admin/sections/sections.module.css";
 import activityStyles from "@/app/teacher/activity/activity.module.css";
 import AdviseeTable from "./AdviseeTable";
-import studentsStyles from "./students.module.css";
 
 export default async function TeacherStudentsPage() {
   const supabase = await createClient();
@@ -34,8 +33,7 @@ export default async function TeacherStudentsPage() {
             My <span className={styles.highlight}>Advisees</span>
           </h1>
           <p className={styles.subtitle}>
-            Monitor topic progress, curriculum coverage, and activity for students in your
-            assigned sections.
+            Monitor topic progress and activity for students in your assigned sections.
           </p>
         </div>
         <div className={sectionStyles.rowActions}>
@@ -58,7 +56,7 @@ export default async function TeacherStudentsPage() {
         </div>
       ) : (
         <>
-          <div className={`${sectionStyles.statGrid} ${studentsStyles.statGrid4}`}>
+          <div className={sectionStyles.statGrid}>
             <div className={sectionStyles.stat}>
               <p className={sectionStyles.statLabel}>Students</p>
               <p className={sectionStyles.statValue}>{overview.summary.studentCount}</p>
@@ -71,20 +69,13 @@ export default async function TeacherStudentsPage() {
               <p className={sectionStyles.statLabel}>At risk</p>
               <p className={sectionStyles.statValue}>{overview.summary.atRiskCount}</p>
             </div>
-            <div className={sectionStyles.stat}>
-              <p className={sectionStyles.statLabel}>Curriculum coverage</p>
-              <p className={sectionStyles.statValue}>
-                {overview.summary.curriculumAverage}%
-              </p>
-            </div>
           </div>
 
           <section className={sectionStyles.card}>
             <div>
               <h2 className={sectionStyles.cardTitle}>Advisee progress</h2>
               <p className={sectionStyles.cardHint}>
-                Topic progress is computed from completed subject topics. Curriculum coverage is
-                computed from completed knowledge-map topics.
+                Topic progress is computed from completed subject topics.
               </p>
             </div>
             <AdviseeTable students={overview.students} sections={overview.sections} />

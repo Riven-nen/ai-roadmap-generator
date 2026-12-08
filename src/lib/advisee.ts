@@ -28,9 +28,6 @@ export type AdviseeStudent = {
   completedTopics: number;
   progressPercent: number;
   tier: CompletionTier;
-  curriculumCompleted: number;
-  curriculumTotal: number;
-  curriculumPercent: number;
   lastActivity: string | null;
   atRisk: boolean;
 };
@@ -53,7 +50,6 @@ export type AdviseeHistoryEntry = {
   userId: string;
   studentName: string;
   title: string;
-  source: "course_topic" | "curriculum_topic";
   courseCode: string | null;
   academicPeriod: string;
   completedAt: string;
@@ -69,7 +65,6 @@ export type AdviseeOverview = {
     averageProgress: number;
     atRiskCount: number;
     completedCount: number;
-    curriculumAverage: number;
   };
 };
 
@@ -112,13 +107,10 @@ type HistoryRow = {
   id: string;
   user_id: string;
   title: string;
-  source: "course_topic" | "curriculum_topic";
   course_code: string | null;
   academic_period: string;
   completed_at: string;
 };
-
-type CurriculumProgressRow = { user_id: string; topic_id: string; status: string };
 
 export async function loadAdviseeOverview(
   supabase: SupabaseClient,
@@ -141,7 +133,6 @@ export async function loadAdviseeOverview(
         averageProgress: 0,
         atRiskCount: 0,
         completedCount: 0,
-        curriculumAverage: 0,
       },
     };
   }
@@ -164,7 +155,7 @@ export async function loadAdviseeOverview(
   const userIds = Array.from(new Set(enrollments.map((enrollment) => enrollment.user_id)));
   const courseIds = Array.from(new Set(enrollments.map((enrollment) => enrollment.course_id)));
 
-  const [profilesResult, topicsResult, progressResult, historyResult, curriculumTopicsResult, curriculumProgressResult] =
+  const [profilesResult, topicsResult, progressResult, historyResult] =
     await Promise.all([
       userIds.length > 0
         ? supabase
@@ -184,27 +175,18 @@ export async function loadAdviseeOverview(
       userIds.length > 0
         ? supabase
             .from("learning_history")
-            .select("id, user_id, title, source, course_code, academic_period, completed_at")
+            .select("id, user_id, title, course_code, academic_period, completed_at")
             .in("user_id", userIds)
+            .eq("source", "course_topic")
             .order("completed_at", { ascending: false })
             .limit(500)
         : Promise.resolve({ data: [] as HistoryRow[] }),
-      supabase.from("curriculum_topics").select("id"),
-      userIds.length > 0
-        ? supabase
-            .from("curriculum_progress")
-            .select("user_id, topic_id, status")
-            .in("user_id", userIds)
-            .eq("status", "completed")
-        : Promise.resolve({ data: [] as CurriculumProgressRow[] }),
     ]);
 
   const profiles = (profilesResult.data ?? []) as ProfileRow[];
   const topicRows = (topicsResult.data ?? []) as TopicRow[];
   const progressRows = (progressResult.data ?? []) as ProgressRow[];
   const historyRows = (historyResult.data ?? []) as HistoryRow[];
-  const curriculumProgressRows = (curriculumProgressResult.data ?? []) as CurriculumProgressRow[];
-  const curriculumTotal = (curriculumTopicsResult.data ?? []).length;
 
   const profileById = new Map(profiles.map((profile) => [profile.id, profile]));
   const topicsByCourse = new Map<string, string[]>();
@@ -235,12 +217,6 @@ export async function loadAdviseeOverview(
     if (!previous || row.completed_at > previous) {
       lastHistoryByUser.set(row.user_id, row.completed_at);
     }
-  }
-
-  const curriculumByUser = new Map<string, number>();
-  for (const row of curriculumProgressRows) {
-    if (row.status !== "completed") continue;
-    curriculumByUser.set(row.user_id, (curriculumByUser.get(row.user_id) ?? 0) + 1);
   }
 
   const studentMap = new Map<string, AdviseeStudent>();
@@ -298,12 +274,6 @@ export async function loadAdviseeOverview(
         completedTopics: courseRow.completedTopics,
         progressPercent: courseRow.progressPercent,
         tier: getCompletionTier(courseRow.progressPercent),
-        curriculumCompleted: curriculumByUser.get(enrollment.user_id) ?? 0,
-        curriculumTotal,
-        curriculumPercent:
-          curriculumTotal > 0
-            ? Math.round(((curriculumByUser.get(enrollment.user_id) ?? 0) / curriculumTotal) * 100)
-            : 0,
         lastActivity:
           lastHistoryByUser.get(enrollment.user_id) ??
           lastProgressByUser.get(enrollment.user_id) ??
@@ -381,20 +351,11 @@ export async function loadAdviseeOverview(
           allCourseProgress.reduce((sum, value) => sum + value, 0) / allCourseProgress.length
         )
       : 0;
-  const curriculumAverage =
-    students.length > 0
-      ? Math.round(
-          students.reduce((sum, student) => sum + student.curriculumPercent, 0) /
-            students.length
-        )
-      : 0;
-
   const recentHistory: AdviseeHistoryEntry[] = historyRows.slice(0, 8).map((row) => ({
     id: row.id,
     userId: row.user_id,
     studentName: profileById.get(row.user_id)?.full_name ?? "Unknown student",
     title: row.title,
-    source: row.source,
     courseCode: row.course_code,
     academicPeriod: row.academic_period,
     completedAt: row.completed_at,
@@ -411,7 +372,6 @@ export async function loadAdviseeOverview(
       atRiskCount: students.filter((student) => student.atRisk).length,
       completedCount: enrollments.filter((enrollment) => enrollment.status === "completed")
         .length,
-      curriculumAverage,
     },
   };
 }

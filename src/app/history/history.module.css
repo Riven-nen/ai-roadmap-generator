@@ -74,7 +74,7 @@
 
 .summaryGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -266,25 +266,16 @@
   flex-wrap: wrap;
 }
 
-.sourceCourse,
-.sourceCurriculum {
+.sourceCourse {
   padding: 2px 7px;
   border-radius: 999px;
   font-size: 0.58rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border: 1px solid var(--border-color);
-}
-
-.sourceCourse {
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
   color: var(--accent-strong);
   background: rgba(var(--accent-rgb), 0.08);
-}
-
-.sourceCurriculum {
-  color: var(--success-strong);
-  background: rgba(var(--success-rgb), 0.08);
 }
 
 .itemTop time {

@@ -7,7 +7,6 @@ import styles from "@/app/layout.module.css";
 
 const studentNavItems = [
   { name: "Dashboard", href: "/" },
-  { name: "Recommendations", href: "/recommendations" },
   { name: "My Subjects", href: "/roadmap" },
   { name: "History", href: "/history" },
   { name: "Discovery", href: "/discovery" },
@@ -17,7 +16,6 @@ const studentNavItems = [
 
 const adminNavItems = [
   { name: "Admin", href: "/admin" },
-  { name: "Curriculum Map", href: "/admin/knowledge-map" },
   { name: "Subjects", href: "/admin/courses" },
   { name: "Classes", href: "/admin/sections" },
   { name: "Students", href: "/admin/students" },
@@ -28,7 +26,6 @@ const professorNavItems = [
   { name: "My Teaching", href: "/teacher" },
   { name: "My Students", href: "/teacher/students" },
   { name: "Reports", href: "/teacher/reports" },
-  { name: "Curriculum Map", href: "/teacher/curriculum" },
   { name: "My Activity", href: "/teacher/activity" },
   { name: "Profile", href: "/profile" },
 ];

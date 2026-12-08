@@ -79,7 +79,6 @@ export default function AdviseeTable({ students, sections }: Props) {
                 <th>Student</th>
                 <th>Section / Subject</th>
                 <th>Topic progress</th>
-                <th>Curriculum</th>
                 <th>Grade / Status</th>
                 <th>Last activity</th>
                 <th></th>
@@ -126,19 +125,6 @@ export default function AdviseeTable({ students, sections }: Props) {
                       </div>
                       <small>
                         {student.completedTopics}/{student.totalTopics} topics completed
-                      </small>
-                    </div>
-                  </td>
-                  <td>
-                    <div className={styles.progressCell}>
-                      <div className={styles.progressTop}>
-                        <strong>{student.curriculumPercent}%</strong>
-                      </div>
-                      <div className={styles.track}>
-                        <span style={{ width: `${student.curriculumPercent}%` }} />
-                      </div>
-                      <small>
-                        {student.curriculumCompleted}/{student.curriculumTotal} topics
                       </small>
                     </div>
                   </td>

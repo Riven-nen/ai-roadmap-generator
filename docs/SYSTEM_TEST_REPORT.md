@@ -4,7 +4,7 @@
 **Test date:** November 24 – December 1, 2026  
 **Environment:** Local Next.js server (`http://localhost:3001`) backed by Supabase  
 **Test level:** Route, API, database, RLS, AI, and build verification  
-**Result:** **31/31 core data/API tests passed**, plus the final-exam gate, per-subject stats, professor activity log, curriculum map editor, rule-based recommendations, learning history, and faculty advisee/report checks.
+**Result:** **31/31 core data/API tests passed**, plus the final-exam gate, per-subject stats, professor activity log, learning history, and faculty advisee/report checks.
 
 ---
 
@@ -77,11 +77,7 @@ The previous auth gate lived in `middleware.ts`. Next.js 16 uses `src/proxy.ts` 
 | Test | Expected | Result |
 |---|---|---|
 | Student dashboard `/` | Loads domain proficiency, quick links, and AI Academic Advisor | PASS |
-| Curriculum progress | Marking a topic writes `curriculum_progress` and `learning_history` | PASS |
-| Curriculum coverage tier | Completion shows 8% after 1 of 13 topics | PASS |
-| Rule-based recommendations `/recommendations` | Shows entry topics and prerequisite reasons | PASS |
-| Recommendation after completion | Computer Fundamentals completed → Basic Networking and Programming Logic become available | PASS |
-| Learning history `/history` | Shows curriculum-topic completion with academic period | PASS |
+| Learning history `/history` | Shows subject-topic completion with academic period | PASS |
 | Progress tier display | Subject/course progress includes Early, Partial, Substantial, or Near-complete | PASS |
 | Student subjects `/roadmap` | Loads enrolled-subject list | PASS |
 | Course roadmap `/roadmap/course/[id]` | Loads IT 101 successfully | PASS |
@@ -104,12 +100,10 @@ The previous auth gate lived in `middleware.ts`. Next.js 16 uses `src/proxy.ts` 
 | Test | Expected | Result |
 |---|---|---|
 | Professor dashboard `/teacher` | Shows assigned class, build link, and recent activity | PASS |
-| Advisee monitoring `/teacher/students` | Lists section students with topic and curriculum progress | PASS |
+| Advisee monitoring `/teacher/students` | Lists section students with topic progress | PASS |
 | Advisee detail `/teacher/students/[id]` | Shows per-subject progress and history | PASS |
 | Advisee RLS read | Professor sees 29% / 10 of 35 topics for an advisee | PASS |
 | Reports `/teacher/reports` | Shows section performance, at-risk students, and CSV action | PASS |
-| Curriculum editor `/teacher/curriculum` | Loads topic and prerequisite editor | PASS |
-| Professor inserts curriculum topic | Allowed by RLS | PASS |
 | Professor activity page `/teacher/activity` | Loads the personal activity log | PASS |
 | Draft save writes activity log | `roadmap_draft_saved` row created | PASS |
 | Publish writes activity log | `roadmap_published` row created | PASS |
@@ -133,7 +127,6 @@ The previous auth gate lived in `middleware.ts`. Next.js 16 uses `src/proxy.ts` 
 | Test | Expected | Result |
 |---|---|---|
 | Admin panel `/admin` | Loads command center, KPIs, shortcuts, attention list | PASS |
-| Curriculum map editor `/admin/knowledge-map` | Loads topic and prerequisite editor | PASS |
 | Stats page `/admin/stats` | Loads charts, coverage, top rosters | PASS |
 | Subjects page `/admin/courses` | Loads subject table and add link | PASS |
 | Classes page `/admin/sections` | Loads class table and create form | PASS |
@@ -219,12 +212,7 @@ The browser tool was unavailable for pointer-level verification, so the focus wa
 | Student inserts enrollment | Denied | PASS |
 | Unassigned professor edits draft | Denied | PASS |
 | Admin-only pages for student/professor | Redirected | PASS |
-| Student inserts curriculum topic | Denied | PASS — 403 |
-| Professor inserts curriculum topic | Allowed | PASS — temp row removed |
-| Student inserts own curriculum progress | Allowed | PASS — temp row removed |
-| Professor reads advisee progress/history | Allowed | PASS — RLS policies |
-| Circular curriculum prerequisite | Rejected | PASS — `22023` |
-| Curriculum completion writes history | `curriculum_topic` history row | PASS |
+| Professor reads advisee progress/history | Allowed | PASS - RLS policies |
 
 ### Bug found and fixed
 
@@ -261,13 +249,10 @@ npm run build  → PASS
 
 All routes compiled and all dynamic pages rendered. New routes verified at runtime:
 
-- `/recommendations`
 - `/history`
-- `/admin/knowledge-map`
 - `/teacher/students`
 - `/teacher/students/[id]`
 - `/teacher/reports`
-- `/teacher/curriculum`
 
 ---
 
@@ -280,8 +265,6 @@ Confirmed after testing:
 - Temporary topic progress rows: **0**
 - Temporary courses/sections: **0**
 - Temporary activity-log rows: **0**
-- Temporary curriculum topics: **0**
-- Temporary curriculum progress rows: **0**
 - Temporary learning-history rows: **0**
 
 Demo records and existing classes were not removed.

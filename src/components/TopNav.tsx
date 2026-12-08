@@ -14,7 +14,6 @@ type Profile = {
 
 const studentNav = [
   { name: "Dashboard", href: "/" },
-  { name: "Recommendations", href: "/recommendations" },
   { name: "My Subjects", href: "/roadmap" },
   { name: "History", href: "/history" },
   { name: "Subjects", href: "/courses" },
@@ -26,7 +25,6 @@ const professorNav = [
   { name: "My Teaching", href: "/teacher" },
   { name: "My Students", href: "/teacher/students" },
   { name: "Reports", href: "/teacher/reports" },
-  { name: "Curriculum Map", href: "/teacher/curriculum" },
   { name: "My Activity", href: "/teacher/activity" },
   { name: "Subjects", href: "/courses" },
   { name: "Profile", href: "/profile" },
@@ -35,7 +33,6 @@ const professorNav = [
 const adminNav = [
   { name: "Panel", href: "/admin" },
   { name: "Stats", href: "/admin/stats" },
-  { name: "Curriculum Map", href: "/admin/knowledge-map" },
   { name: "Subjects", href: "/admin/courses" },
   { name: "Classes", href: "/admin/sections" },
   { name: "Students", href: "/admin/students" },

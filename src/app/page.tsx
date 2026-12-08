@@ -36,11 +36,6 @@ export default async function Dashboard() {
       </div>
 
       <div className={styles.quickGrid}>
-        <Link href="/recommendations" className={styles.quickCard}>
-          <span className={styles.quickIcon}>🎯</span>
-          <strong>Recommendations</strong>
-          <small>Get the next topics whose prerequisites are complete.</small>
-        </Link>
         <Link href="/history" className={styles.quickCard}>
           <span className={styles.quickIcon}>🗂️</span>
           <strong>Learning History</strong>
