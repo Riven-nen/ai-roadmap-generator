@@ -166,7 +166,7 @@ export default async function AdminHome() {
     {
       href: "/admin/knowledge-map",
       icon: "🧭",
-      title: "Knowledge map",
+      title: "Curriculum map",
       description: "Define curriculum topics and validated prerequisite links.",
     },
     {

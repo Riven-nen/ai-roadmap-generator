@@ -102,7 +102,7 @@ export default function AiRecommendation({
       {!recommendation && !loading && (
         <div>
             <p style={{ color: "var(--text-muted)", fontSize: "0.85rem", marginBottom: 16 }}>
-                Click below to run your Knowledge Map against the BSIT Career Matrix.
+                Click below to run your domain proficiency against the BSIT Career Matrix.
             </p>
             <button onClick={getAiAdvice} style={{ background: "var(--accent)", color: "var(--accent-contrast)", padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer", width: "100%", fontWeight: 600 }}>
                 Analyze My Career Path
@@ -114,7 +114,7 @@ export default function AiRecommendation({
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
             <div style={{ width: "32px", height: "32px", border: "3px solid var(--border-color)", borderTopColor: "var(--accent)", borderRadius: "50%", animation: "spin 1s linear infinite" }} />
             <p style={{ color: "var(--text-muted)", fontSize: "0.85rem", animation: "pulse 1.5s ease-in-out infinite" }}>
-                Analyzing Knowledge Map...
+                Analyzing domain proficiency...
             </p>
             <style>{`
                 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }

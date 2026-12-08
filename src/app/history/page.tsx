@@ -113,8 +113,8 @@ export default async function HistoryPage({
           </p>
         </div>
         <div className={styles.headerActions}>
-          <Link href="/knowledge-map" className={styles.primaryBtn}>
-            Knowledge map
+          <Link href="/roadmap" className={styles.primaryBtn}>
+            My Subjects
           </Link>
           <Link href="/recommendations" className={styles.secondaryBtn}>
             Recommendations
@@ -141,7 +141,7 @@ export default async function HistoryPage({
         <div className={styles.summaryCard}>
           <span>Curriculum topics</span>
           <strong>{curriculumCount}</strong>
-          <small>from the knowledge map</small>
+          <small>from curriculum topics</small>
         </div>
       </div>
 

@@ -60,8 +60,8 @@ export default async function RecommendationsPage() {
           </p>
         </div>
         <div className={styles.headerActions}>
-          <Link href="/knowledge-map" className={styles.primaryBtn}>
-            Open knowledge map
+          <Link href="/roadmap" className={styles.primaryBtn}>
+            My Subjects
           </Link>
           <Link href="/history" className={styles.secondaryBtn}>
             Learning history

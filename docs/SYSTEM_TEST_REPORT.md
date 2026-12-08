@@ -4,7 +4,7 @@
 **Test date:** November 24 – December 1, 2026  
 **Environment:** Local Next.js server (`http://localhost:3001`) backed by Supabase  
 **Test level:** Route, API, database, RLS, AI, and build verification  
-**Result:** **31/31 core data/API tests passed**, plus the final-exam gate, per-subject stats, professor activity log, curriculum knowledge map, rule-based recommendations, learning history, and faculty advisee/report checks.
+**Result:** **31/31 core data/API tests passed**, plus the final-exam gate, per-subject stats, professor activity log, curriculum map editor, rule-based recommendations, learning history, and faculty advisee/report checks.
 
 ---
 
@@ -76,8 +76,7 @@ The previous auth gate lived in `middleware.ts`. Next.js 16 uses `src/proxy.ts` 
 
 | Test | Expected | Result |
 |---|---|---|
-| Student dashboard `/` | Loads Knowledge Map, quick links, and AI Academic Advisor | PASS |
-| Student knowledge map `/knowledge-map` | Loads 13 seeded topics and 14 prerequisite links | PASS |
+| Student dashboard `/` | Loads domain proficiency, quick links, and AI Academic Advisor | PASS |
 | Curriculum progress | Marking a topic writes `curriculum_progress` and `learning_history` | PASS |
 | Curriculum coverage tier | Completion shows 8% after 1 of 13 topics | PASS |
 | Rule-based recommendations `/recommendations` | Shows entry topics and prerequisite reasons | PASS |
@@ -134,7 +133,7 @@ The previous auth gate lived in `middleware.ts`. Next.js 16 uses `src/proxy.ts` 
 | Test | Expected | Result |
 |---|---|---|
 | Admin panel `/admin` | Loads command center, KPIs, shortcuts, attention list | PASS |
-| Knowledge map editor `/admin/knowledge-map` | Loads topic and prerequisite editor | PASS |
+| Curriculum map editor `/admin/knowledge-map` | Loads topic and prerequisite editor | PASS |
 | Stats page `/admin/stats` | Loads charts, coverage, top rosters | PASS |
 | Subjects page `/admin/courses` | Loads subject table and add link | PASS |
 | Classes page `/admin/sections` | Loads class table and create form | PASS |
@@ -262,7 +261,6 @@ npm run build  → PASS
 
 All routes compiled and all dynamic pages rendered. New routes verified at runtime:
 
-- `/knowledge-map`
 - `/recommendations`
 - `/history`
 - `/admin/knowledge-map`

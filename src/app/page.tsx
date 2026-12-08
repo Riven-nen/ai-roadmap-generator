@@ -31,16 +31,11 @@ export default async function Dashboard() {
           <h1 className={styles.title}>
             Welcome back, <span className={styles.highlight}>{profile?.full_name?.split(" ")[0] ?? "Student"}!</span>
           </h1>
-          <p className={styles.subtitle}>Your knowledge map, AI analytics, and academic progress</p>
+          <p className={styles.subtitle}>Your domain proficiency, AI analytics, and academic progress</p>
         </div>
       </div>
 
       <div className={styles.quickGrid}>
-        <Link href="/knowledge-map" className={styles.quickCard}>
-          <span className={styles.quickIcon}>🧭</span>
-          <strong>Knowledge Map</strong>
-          <small>See curriculum topics and prerequisite paths.</small>
-        </Link>
         <Link href="/recommendations" className={styles.quickCard}>
           <span className={styles.quickIcon}>🎯</span>
           <strong>Recommendations</strong>

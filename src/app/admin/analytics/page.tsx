@@ -32,7 +32,7 @@ export default async function AdminAnalytics() {
           <div>
             <h1 className={styles.title}>Program Analytics</h1>
             <p className={styles.subtitle}>
-              Aggregate knowledge map for all {uniqueStudents} enrolled BSIT students
+              Aggregate domain proficiency for all {uniqueStudents} enrolled BSIT students
             </p>
           </div>
         </div>

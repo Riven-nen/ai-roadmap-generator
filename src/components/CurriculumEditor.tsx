@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import BackButton from "@/components/BackButton";
 import { createClient } from "@/lib/supabase/client";
@@ -227,17 +226,12 @@ export default function CurriculumEditor({
           <div>
             <p className={styles.eyebrow}>Faculty editor</p>
             <h1 className={styles.title}>
-              Curriculum <span>Knowledge Map</span>
+              Curriculum <span>Map</span>
             </h1>
             <p className={styles.subtitle}>
               Define the IT topics, their levels, and the prerequisite links that drive the
-              student knowledge map and rule-based recommendations.
+              rule-based recommendations.
             </p>
-          </div>
-          <div className={styles.headerActions}>
-            <Link href="/knowledge-map" className={styles.secondaryBtn} target="_blank">
-              Preview student map
-            </Link>
           </div>
         </div>
       </div>

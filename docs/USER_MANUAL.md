@@ -10,7 +10,7 @@ The system is a university IT learning hub. It has three kinds of users:
 
 | Role | What they can do |
 |---|---|
-| Student | View the curriculum knowledge map, rule-based recommendations, learning history, subjects, career discovery, AI tutor, grades, and profile |
+| Student | View rule-based recommendations, learning history, subjects, career discovery, AI tutor, grades, and profile |
 | Professor | View assigned classes, monitor advisees, generate reports, edit/publish subject roadmaps, and maintain the curriculum map |
 | Administrator | Manage students, professors, subjects, classes, enrollments, roadmaps, the curriculum map, and program statistics |
 
@@ -25,8 +25,8 @@ The system uses these words in a specific way:
 - **Academic year** — a two-year span, such as **2026–2027**.
 - **Term** — 1st Semester, 2nd Semester, or Summer.
 - **Enrollment** — a student is officially added to a class.
-- **Curriculum topic** — a broad IT topic in the knowledge map, such as Computer Fundamentals or Data Structures.
-- **Knowledge map** — the graph of curriculum topics and prerequisite links.
+- **Curriculum topic** - a broad IT topic in the curriculum map, such as Computer Fundamentals or Data Structures.
+- **Curriculum map** - the graph of curriculum topics and prerequisite links maintained by faculty and administrators.
 - **Prerequisite** — a topic that must be completed before another topic becomes available.
 - **Rule-based recommendation** — a next-topic suggestion produced only from completed prerequisites and the curriculum sequence.
 - **Coverage tier** — the descriptive progress band: Early, Partial, Substantial, or Near-complete.
@@ -68,7 +68,7 @@ Password reset emails require a real, deliverable email address and working Supa
 
 The dashboard shows:
 
-- **Quick links** — Knowledge Map, Recommendations, Learning History, and My Subjects.
+- **Quick links** - Recommendations, Learning History, and My Subjects.
 - **IT Domain Proficiency** — your strength across the seven IT domains.
 - **AI Academic Advisor** — a short AI recommendation based on your grades and target career.
 
@@ -156,23 +156,7 @@ You can ask questions about the current subject. The tutor uses the subject’s 
    - Classic
 5. Your theme is saved on the current device.
 
-### 3.9 Curriculum knowledge map
-
-1. Click **Knowledge Map** in the sidebar.
-2. The map shows curriculum topics grouped into **Foundational**, **Intermediate**, and **Advanced** levels.
-3. Topics are connected by prerequisite links.
-4. A topic is:
-   - **Completed** when you mark it complete.
-   - **In progress** when you start it.
-   - **Available** when every prerequisite is complete.
-   - **Locked** when at least one prerequisite is still missing.
-5. Click a topic to open its details, see its prerequisites, and mark it in progress or completed.
-6. Use **View recommendations** to see the rule-based next topics.
-7. Use **Learning history** to see your completed topics.
-
-The map uses rule-based logic, not AI. A topic is never recommended before its prerequisites are complete.
-
-### 3.10 Rule-based recommendations
+### 3.9 Rule-based recommendations
 
 1. Click **Recommendations** in the sidebar.
 2. The page shows the topics whose prerequisites are all completed.
@@ -183,7 +167,7 @@ The map uses rule-based logic, not AI. A topic is never recommended before its p
    - Locked topics and the prerequisites still missing
    - Completed topics
 
-### 3.11 Learning history
+### 3.10 Learning history
 
 1. Click **History** in the sidebar.
 2. The page lists completed subject topics and curriculum topics.
@@ -191,7 +175,7 @@ The map uses rule-based logic, not AI. A topic is never recommended before its p
 4. The **Completions by period** panel compares your activity across academic periods.
 5. Filter by academic period or by source:
    - **Subject topics** come from your enrolled subjects.
-   - **Curriculum topics** come from the knowledge map.
+   - **Curriculum topics** come from the curriculum map.
 6. History is created automatically when a topic is completed.
 
 ---
@@ -345,7 +329,6 @@ The log records actions taken through the app. It is not a replacement for a ful
    - Edit or delete a topic
    - Add or remove prerequisite links
 3. The editor rejects circular prerequisites.
-4. Click **Preview student map** to see the student view.
 
 ---
 
@@ -558,17 +541,16 @@ Example:
 3. Use **Edit Profile** to change name or initials.
 4. Choose a theme under **Appearance**.
 
-### 5.10 Curriculum knowledge map
+### 5.10 Curriculum map
 
-1. Click **Knowledge Map** in the top navigation, or **Knowledge map** on the Admin Panel.
-2. The editor manages the same curriculum map that students see.
-3. Administrators and faculty can:
+1. Click **Curriculum Map** in the top navigation, or **Curriculum map** on the Admin Panel.
+2. Administrators and faculty can:
    - Add or edit topics
    - Set levels and sequence numbers
    - Link topics to subjects
    - Add or remove prerequisites
-4. Circular prerequisites are rejected by the database.
-5. The student map, recommendations, and history pages update from these records.
+3. Circular prerequisites are rejected by the database.
+4. The recommendations and history pages update from these records.
 
 ---
 
@@ -593,7 +575,6 @@ Example:
 |---|---|---|
 | `/login` | Everyone | Sign in |
 | `/` | Student | Dashboard, quick links, and AI advisor |
-| `/knowledge-map` | Everyone | Curriculum knowledge map and topic completion |
 | `/recommendations` | Student | Rule-based recommended next topics |
 | `/history` | Student | Learning history by academic period |
 | `/roadmap` | Student | List of currently enrolled subjects |
