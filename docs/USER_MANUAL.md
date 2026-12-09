@@ -110,7 +110,7 @@ If a final exam is available, the course header shows either a **Take Final Exam
 - Answer every question, then submit.
 - Your score and grade are saved automatically.
 
-Final exams also watch for tab switching. Leaving the exam tab is recorded. After three tab switches the attempt is locked for that session and you must contact your professor. The warning cannot replace a dedicated proctoring tool, but it discourages switching away during the exam.
+Final exams also watch for tab switching. Leaving the exam tab is recorded. After three tab switches the attempt is locked, the lock is saved on the server, and it stays until a professor reopens it from the Final Exams page.
 
 ### 3.5 Subjects page
 
@@ -291,7 +291,20 @@ The log records actions taken through the app. It is not a replacement for a ful
 4. Use the search box or section filter to narrow the list.
 5. Click **View** to open the student detail page with per-subject progress and learning history.
 
-### 4.13 Reports
+### 4.13 Final Exams
+
+1. Click **Final Exams** in the sidebar, or **Final exams** on the My Teaching page.
+2. The page lists every student in your assigned sections and the subject's final exam.
+3. Each row shows:
+   - Student name and email
+   - Subject and section
+   - Latest final exam score, pass/fail, and submission time
+   - Lock status
+4. The summary cards show exam takers, average score, passed count, and locked-out students.
+5. When a student is locked out after leaving the exam three times, the row shows **Locked** and a **Reopen** button.
+6. Click **Reopen** to let that student retake the final exam. The student can then reload the exam page and continue.
+
+### 4.14 Reports
 
 1. Click **Reports** in the sidebar, or **Reports** on the My Teaching page.
 2. The page shows:
@@ -544,6 +557,7 @@ Example:
 | `/teacher` | Professor | Assigned classes and recent activity |
 | `/teacher/students` | Professor | Advisee monitoring |
 | `/teacher/students/[id]` | Professor | Advisee detail and learning history |
+| `/teacher/exams` | Professor | Final exam results and lock reopening |
 | `/teacher/reports` | Professor | Section reports and CSV export |
 | `/teacher/activity` | Professor | Full personal activity log |
 | `/admin` | Administrator | Admin panel |
@@ -564,7 +578,7 @@ Example:
 - **A professor cannot open the builder** — confirm the professor is assigned to a class for that subject.
 - **A student is locked out of a topic** — finish the previous topic node first.
 - **The final exam says locked** — the student must finish every topic in the subject first. The card shows how many are still missing.
-- **A final exam locks during the attempt** — switching away from the exam tab three times locks that attempt. The professor must reopen it.
+- **A final exam locks during the attempt** - switching away from the exam tab three times locks that attempt. The lock is saved on the server and a professor must reopen it.
 - **My Activity is empty** — the log starts recording after the first draft save or publish.
 - **A prerequisite cannot be added** - the link would create a circular dependency. Remove the conflicting link first.
 - **Learning history is empty** - history is recorded when a subject topic is completed.

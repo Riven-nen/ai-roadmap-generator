@@ -106,6 +106,9 @@ export default async function TeacherHome() {
           <Link href="/teacher/students" className={sectionStyles.secondaryBtn}>
             My students
           </Link>
+          <Link href="/teacher/exams" className={sectionStyles.secondaryBtn}>
+            Final exams
+          </Link>
           <Link href="/teacher/reports" className={sectionStyles.secondaryBtn}>
             Reports
           </Link>

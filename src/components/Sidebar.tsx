@@ -25,6 +25,7 @@ const adminNavItems = [
 const professorNavItems = [
   { name: "My Teaching", href: "/teacher" },
   { name: "My Students", href: "/teacher/students" },
+  { name: "Final Exams", href: "/teacher/exams" },
   { name: "Reports", href: "/teacher/reports" },
   { name: "My Activity", href: "/teacher/activity" },
   { name: "Profile", href: "/profile" },

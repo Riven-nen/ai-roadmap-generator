@@ -4,7 +4,7 @@
 **Test date:** November 24 – December 1, 2026  
 **Environment:** Local Next.js server (`http://localhost:3001`) backed by Supabase  
 **Test level:** Route, API, database, RLS, AI, and build verification  
-**Result:** **31/31 core data/API tests passed**, plus the final-exam gate, per-subject stats, professor activity log, learning history, and faculty advisee/report checks.
+**Result:** **31/31 core data/API tests passed**, plus the final-exam gate, server-persisted exam locks, professor exam results and reopening, per-subject stats, professor activity log, learning history, and faculty advisee/report checks.
 
 ---
 
@@ -185,10 +185,23 @@ The previous auth gate lived in `middleware.ts`. Next.js 16 uses `src/proxy.ts` 
 | Step | Result |
 |---|---|
 | Tab switch detected during final exam | Warning overlay shows 1 of 3 |
-| Third tab switch | Exam locks for the current attempt |
+| Third tab switch | Exam locks and the lock is written to `final_exam_locks` |
 | Topic quizzes | No tab-switch warning |
+| Reload after locking | Student still sees **Final exam locked** |
+| Submit while an active lock exists | Rejected inside `record_quiz_result` |
 
-The browser tool was unavailable for pointer-level verification, so the focus warning was verified through code inspection and the page render path rather than a recorded browser session.
+### Final exam results and reopening (new)
+
+| Step | Result |
+|---|---|
+| Final exam submission | Inserts a row into `quiz_attempts` with score, correct count, total, and pass state |
+| Professor opens `/teacher/exams` | 200; lists advisees with final exam score, result, submitted time, and lock status |
+| Student with an active lock | Row shows **Locked** and a **Reopen** button |
+| Professor clicks **Reopen** | `reopen_final_exam` clears the active lock and records `reopened_by` |
+| Student reloads after reopening | Exam questions load again instead of the locked screen |
+| Student without permission tries to reopen | `reopen_final_exam` raises `42501` |
+| IT 110 completed for John | 28/28 topics complete; final exam ready |
+
 
 ### Bug found and fixed
 
@@ -252,6 +265,7 @@ All routes compiled and all dynamic pages rendered. New routes verified at runti
 - `/history`
 - `/teacher/students`
 - `/teacher/students/[id]`
+- `/teacher/exams`
 - `/teacher/reports`
 
 ---

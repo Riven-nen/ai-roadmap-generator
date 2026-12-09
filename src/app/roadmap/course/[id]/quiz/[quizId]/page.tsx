@@ -104,7 +104,7 @@ export default function QuizPage() {
       }
 
       if (user && quizData && !quizData.topic_id) {
-        const [topicsResult, progressResult, enrollmentResult] = await Promise.all([
+        const [topicsResult, progressResult, enrollmentResult, lockResult] = await Promise.all([
           supabase
             .from("course_topics")
             .select("id")
@@ -120,7 +120,42 @@ export default function QuizPage() {
             .eq("user_id", user.id)
             .eq("course_id", quizData.course_id)
             .maybeSingle(),
+          supabase
+            .from("final_exam_locks")
+            .select("reopened_at")
+            .eq("quiz_id", quizId)
+            .eq("user_id", user.id)
+            .maybeSingle(),
         ]);
+
+        if (lockResult.data) {
+          if (lockResult.data.reopened_at === null) {
+            setExamLocked(true);
+            setFocusWarnings((current) => {
+              const next = Math.max(current, 3);
+              focusWarningsRef.current = next;
+              return next;
+            });
+            try {
+              window.sessionStorage.setItem(
+                proctorStorageKey,
+                JSON.stringify({ warnings: 3, locked: true })
+              );
+            } catch {
+              // Ignore storage failures; the server lock still applies.
+            }
+          } else {
+            // The professor reopened this exam; clear the stale local lock.
+            focusWarningsRef.current = 0;
+            setFocusWarnings(0);
+            setExamLocked(false);
+            try {
+              window.sessionStorage.removeItem(proctorStorageKey);
+            } catch {
+              // Ignore storage failures.
+            }
+          }
+        }
 
         if (!enrollmentResult.data) {
           setFinalExamBlock({
@@ -155,7 +190,7 @@ export default function QuizPage() {
       setLoading(false);
     }
     fetchQuiz();
-  }, [quizId]);
+  }, [proctorStorageKey, quizId]);
 
   useEffect(() => {
     if (!isFinalExam || result || finalExamBlock || examLocked) return;
@@ -175,6 +210,15 @@ export default function QuizPage() {
       if (locked) {
         setShowFocusWarning(false);
         setExamLocked(true);
+
+        // Persist the lockout so it survives a reload and can be reopened by a professor.
+        createClient()
+          .rpc("lock_final_exam", { p_quiz_id: quizId })
+          .then(({ error: lockError }) => {
+            if (lockError) {
+              console.error("Could not save the exam lockout", lockError.message);
+            }
+          });
       } else {
         setShowFocusWarning(true);
       }
@@ -213,7 +257,7 @@ export default function QuizPage() {
       document.removeEventListener("click", handleOutsideClick, true);
       window.removeEventListener("blur", registerViolation);
     };
-  }, [examLocked, finalExamBlock, isFinalExam, proctorStorageKey, result]);
+  }, [examLocked, finalExamBlock, isFinalExam, proctorStorageKey, quizId, result]);
 
   useEffect(() => {
     if (!result) return;
